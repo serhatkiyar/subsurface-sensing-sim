@@ -11,9 +11,9 @@
 1. **Çalışma Deposu ve Klasör Standardı Oluşturuldu (`subsurface-sensing-sim`):**
    - Proje standartlarına uygun olarak kod (`src/gpr/`, `src/ert_emi/`, `src/stats/`), parametre (`params/`), dokümantasyon (`docs/`), dokunulmaz ham veri (`raw_data/`) ve Git dışı büyük çıktılar (`outputs/`) klasörleri ayrıldı.
    - Büyük simülasyon çıktıları (`outputs/`, `*.out`, `*.vti`, `*.h5`, `*.vtk`) `.gitignore` ile hariç tutuldu.
-2. **Ortak Python/Conda Ortam Tarifi Hazırlandı (`environment.yml`):**
-   - Windows'ta `pyGIMLi` ve `gprMax` uyumluluğu gözetilerek Python 3.11 tabanlı izole Conda ortamı (`subsurface-sim`) tanımlandı (`pygimli`, `simpeg`, `salib`, `scikit-learn`, `numpy`, `scipy`, `h5py`, `cython`, `matplotlib`).
-   - Kurulum süreci başlatıldı; tamamlanmasını takiben `gprMax` kurulumu ve tek satırlık paket doğrulama testleri yapılacaktır.
+2. **Ortak Python/Conda Ortamı Kuruldu ve Doğrulandı (`environment.yml`):**
+   - Windows'ta `pyGIMLi`, `SimPEG` ve `gprMax` uyumluluğu gözetilerek Python 3.11 tabanlı izole Conda ortamı (`subsurface-sim`) oluşturuldu.
+   - Tüm çekirdek araçların kurulumu ve çalışabilirliği tek ortamda doğrulandı: **`gprMax 4.0.2`**, **`pyGIMLi 1.5.4`**, **`SimPEG 0.25.2`**, **`SALib`**, **`scikit-learn`**, **`h5py`**, **`pyvista`**.
 3. **Kaynak Envanteri ve Başlangıç Parametre Çerçevesi Hazırlandı:**
    - [`docs/kaynak_envanteri.md`](../kaynak_envanteri.md) içinde GPR, ERT ve EMI yöntemlerinin fiziksel ilkeleri, açık kaynak araçların (gprMax, pyGIMLi, SimPEG, SALib) doğrulanmış DOI'li referansları, 4 ana algılanabilirlik kör noktası (*equifinality* / sönüm sınırları) ve 12 çalışmalık **3 sütunlu literatür boşluğu tablosu** oluşturuldu.
    - Simülasyon kodlarının doğrudan okuyabilmesi için H1, H0 ve H2 malzeme parametre aralıkları ($\Pi = \{\varepsilon_r, \sigma, \rho, \kappa\}$) [`params/material_priors.yaml`](../../params/material_priors.yaml) dosyasına aktarıldı.
@@ -40,7 +40,7 @@
 
 ## 4. Bir Sonraki Hafta Planı (2. Hafta: 27 Aralık – 2 Ocak)
 
-- `subsurface-sim` Conda ortamında `gprMax`, `pyGIMLi`, `SimPEG` ve `SALib` kurulumlarının tamamlanıp doğrulanması.
+- İkinci ekip üyesinin `environment.yml` ile aynı ortamı doğrulaması ve ERT/EMI alt paketlerini test etmesi.
 - **GPR araç denemesi:** `gprMax` ile homojen kireçtaşı/dolgu içinde basit parametrik hedef (kutu/silindir) için ilk 2B A-scan ve B-scan testinin çalıştırılması.
 - **ERT/EMI araç denemesi:** `pyGIMLi` ve `SimPEG` ile küçük 2B özdirenç / 1B FDEM testinin çalıştırılıp uygun araç seçiminin netleştirilmesi.
 

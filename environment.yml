@@ -31,5 +31,8 @@ dependencies:
   # İnteraktif analiz için (opsiyonel)
   - jupyterlab
 
-  # Conda'da olmayan paketler (örn. gprMax) için pip
+  # Conda'da olmayan paketler için pip
   - pip
+  - pip:
+      - gprMax
+      - trimesh
