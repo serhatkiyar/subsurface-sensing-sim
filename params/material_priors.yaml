@@ -1,0 +1,176 @@
+# Initial Literature-Based Petrophysical Prior Ranges (Pi = {eps_r, sigma, rho, kappa})
+# Purpose: Input prior bounds for Week 2-5 forward modeling (gprMax, pyGIMLi, SimPEG)
+#          and global sensitivity analysis (SALib: LHS, Morris, Sobol).
+# Note: Ranges reflect moisture-, frequency- (50-500 MHz), and degradation-dependent uncertainty.
+#       No field measurements have been calibrated yet; values are strictly literature priors.
+
+metadata:
+  created: "2026-12-23"
+  group: "Group 4 - Computational Geophysics & Statistics"
+  gpr_frequencies_mhz: [50, 100, 200, 500]
+  emi_reference_device: "DUALEM-421S (~9 kHz; 1/2/4 m HCP & 1.1/2.1/4.1 m PRP)"
+  ert_reference_arrays: ["Wenner", "Wenner-Schlumberger", "Dipole-Dipole", "Multiple-Gradient"]
+  units:
+    eps_r: "dimensionless (relative permittivity, 50-500 MHz)"
+    sigma_mS_m: "mS/m (DC electrical conductivity)"
+    rho_ohm_m: "Ohm*m (DC electrical resistivity)"
+    kappa_SI: "dimensionless (volume magnetic susceptibility, SI)"
+
+materials:
+  # --- H1: Buried archaeological wooden target states ---
+  h1_wood_dry_preserved:
+    hypothesis: "H1"
+    description: "Dry preserved wood (oven-dry to ~15% MC; anisotropic)"
+    eps_r: [1.8, 3.4]
+    sigma_mS_m: [1.0e-13, 1.0e-2]
+    rho_ohm_m: [1.0e5, 1.0e16]
+    kappa_SI: [-8.0e-6, -3.0e-6]
+    notes: "Grain anisotropy: eps_r_parallel ~20-50% higher than eps_r_perp."
+    references: ["Torgovnikov (1993)", "Martinez-Sala et al. (2013)", "Glass & Zelinka (Wood Handbook)"]
+
+  h1_wood_moist_waterlogged:
+    hypothesis: "H1"
+    description: "Moist (30% FSP) to fully waterlogged wood (>200% MC)"
+    eps_r: [2.6, 44.0]
+    eps_r_fsp: [2.6, 4.1]
+    eps_r_saturated: [12.0, 44.0]
+    sigma_mS_m: [0.1, 20.0]
+    rho_ohm_m: [50.0, 10000.0]
+    kappa_SI: [-1.1e-5, -7.0e-6]
+    notes: "Sharp eps_r rise above ~30% FSP due to free lumen water."
+    references: ["Fediuk et al. (2020)", "Reci et al. (2016)", "Martin et al. (2021)"]
+
+  h1_wood_decayed_moist:
+    hypothesis: "H1"
+    description: "Active fungal rot / moist decayed wood"
+    eps_r: [14.0, 44.0]
+    sigma_mS_m: [10.0, 85.0]
+    rho_ohm_m: [12.0, 100.0]
+    kappa_SI: [-9.0e-6, 1.0e-3]
+    notes: "Brown-rot cation mobilization lowers resistance ~86%; overlaps conductive clay fills."
+    references: ["Xu et al. (2019)", "Soge et al. (2019)", "Gustavsen et al. (2020)"]
+
+  h1_wood_mineralized_soil_stain:
+    hypothesis: "H1"
+    description: "Mineralized (silicified/calcified) or soil-replaced organic stain"
+    eps_r: [4.0, 30.0]
+    sigma_mS_m: [0.5, 200.0]
+    rho_ohm_m: [5.0, 2000.0]
+    kappa_SI: [-1.5e-5, 2.0e-3]
+    notes: "Sparse direct 50-500 MHz lab data; high risk of contrast collapse (T1-C blind spot)."
+    references: ["Gustavsen et al. (2020)", "Fassbinder et al. (1990)"]
+
+  h1_wood_charred:
+    hypothesis: "H1"
+    description: "Charred / pyrolyzed timber (350-1000 C)"
+    eps_r: [2.0, 5.0]
+    sigma_mS_m: [0.01, 1.0e6]
+    rho_ohm_m: [1.0e-3, 1.0e4]
+    kappa_SI: [-1.0e-5, 1.0e-2]
+    notes: "Conductivity jumps across 500-600 C graphitization threshold."
+    references: ["Gabhi et al. (2017, 2020)", "Ellison et al. (2017)"]
+
+  h1_wood_bitumen_coated:
+    hypothesis: "H1"
+    description: "Bitumen/pitch-coated waterproofed timber"
+    eps_r: [2.0, 4.0]
+    eps_r_wet_composite: [6.0, 10.0]
+    sigma_mS_m: [1.0e-6, 1.0e-4]
+    rho_ohm_m: [1.0e7, 1.0e9]
+    kappa_SI: [-1.0e-5, -3.0e-6]
+    notes: "Coating is sub-resolution at 50-500 MHz, but keeps wood core dry/insulating."
+    references: ["Deger & Ulutas (2020)", "Lu et al. (2023)"]
+
+  # --- H0: Natural geological host & modern confounders ---
+  h0_limestone_dry:
+    hypothesis: "H0"
+    description: "Intact dry karstic limestone bedrock"
+    eps_r: [4.0, 9.0]
+    sigma_mS_m: [0.01, 2.0]
+    rho_ohm_m: [500.0, 10000.0]
+    kappa_SI: [-1.3e-5, 1.0e-4]
+    notes: "Low ohmic GPR attenuation (~0.31 dB/m at sigma=0.5 mS/m)."
+    references: ["Cassidy (2009)", "Reynolds (2011)", "Chalikakis et al. (2011)"]
+
+  h0_limestone_wet:
+    hypothesis: "H0"
+    description: "Wet / saturated or marly karstic limestone"
+    eps_r: [7.0, 15.0]
+    sigma_mS_m: [1.0, 17.0]
+    rho_ohm_m: [60.0, 1000.0]
+    kappa_SI: [-1.3e-5, 1.0e-4]
+    references: ["Cassidy (2009)", "Tao et al. (2022)"]
+
+  h0_karst_void_air:
+    hypothesis: "H0"
+    description: "Air-filled karstic cavity / void"
+    eps_r: [1.0, 1.0]
+    sigma_mS_m: [0.0, 0.1]
+    rho_ohm_m: [10000.0, 1.0e6]
+    kappa_SI: [0.0, 0.0]
+    notes: "Strong resistive equifinality with dry wood, bitumen, and dry limestone."
+    references: ["Cardarelli et al. (2010)", "Zhou et al. (2002)"]
+
+  h0_clay_fill_dry:
+    hypothesis: "H0"
+    description: "Dry clay-rich soil / karst sediment fill"
+    eps_r: [3.0, 10.0]
+    sigma_mS_m: [2.0, 50.0]
+    rho_ohm_m: [20.0, 200.0]
+    kappa_SI: [-5.0e-5, 2.0e-3]
+    references: ["Cassidy (2009)", "Dearing (1999)"]
+
+  h0_clay_fill_wet:
+    hypothesis: "H0"
+    description: "Wet clay-rich soil / karst sediment fill"
+    eps_r: [15.0, 40.0]
+    sigma_mS_m: [50.0, 1000.0]
+    sigma_typical_mS_m: [100.0, 300.0]
+    rho_ohm_m: [0.5, 20.0]
+    kappa_SI: [1.0e-4, 2.0e-3]
+    notes: "Primary GPR attenuation barrier (31-88 dB/m); breaches EMI LIN for 4 m coil."
+    references: ["Cassidy (2009)", "Tao et al. (2022)", "Doolittle & Brevik (2014)"]
+
+  h0_colluvium_sand_gravel:
+    hypothesis: "H0"
+    description: "Sandy / gravelly colluvium (dry to saturated)"
+    eps_r: [2.8, 30.0]
+    eps_r_dry: [2.8, 6.0]
+    eps_r_wet: [12.0, 30.0]
+    sigma_mS_m: [0.1, 100.0]
+    rho_ohm_m: [10.0, 10000.0]
+    kappa_SI: [-1.5e-5, 1.0e-3]
+    notes: "Cobbles cause strong GPR scattering clutter at 250-500 MHz."
+    references: ["Annan (2009)", "Reynolds (2011)"]
+
+  h0_modern_metal_ferrous:
+    hypothesis: "H0"
+    description: "Buried modern ferrous metal (iron/steel debris)"
+    eps_r: [1.0, 1.0]
+    pec_model: true
+    sigma_mS_m: [1.0e9, 1.0e10]
+    rho_ohm_m: [1.0e-7, 1.0e-6]
+    kappa_SI: [1.0, 100.0]
+    notes: "Modeled as PEC in gprMax (|R| -> 1 with phase reversal); strong EMI in-phase."
+    references: ["Clark & Emerson (1991)", "Billings et al. (2006)"]
+
+  # --- H2: Alternative anthropogenic structures ---
+  h2_stone_wall_foundation:
+    hypothesis: "H2"
+    description: "Buried limestone/sandstone masonry wall or foundation"
+    eps_r: [4.0, 10.0]
+    sigma_mS_m: [0.2, 20.0]
+    rho_ohm_m: [50.0, 5000.0]
+    kappa_SI: [-1.3e-5, 1.0e-4]
+    notes: "Overlaps dry wood and bedrock in ERT; rectilinear shape aids GPR when resolved."
+    references: ["Conyers (2013)", "Capozzoli et al. (2022)"]
+
+  h2_other_organic_roots_peat:
+    hypothesis: "H2"
+    description: "Other timber posts, coarse roots, or saturated peat pockets"
+    eps_r: [11.0, 70.0]
+    sigma_mS_m: [5.0, 100.0]
+    rho_ohm_m: [10.0, 200.0]
+    kappa_SI: [-9.0e-6, 1.0e-3]
+    notes: "Coarse roots produce beam-like GPR diffraction hyperbolas."
+    references: ["Sudakova et al. (2021)", "Reynolds (2011)"]
