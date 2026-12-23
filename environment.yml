@@ -1,0 +1,35 @@
+name: subsurface-sim
+
+channels:
+  - gimli
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+
+  # Temel bilimsel hesaplama ve veri
+  - numpy
+  - scipy
+  - matplotlib
+  - pandas
+  - h5py
+
+  # Derleme ve yardımcı araçlar (gprMax için de gerekli)
+  - cython
+  - colorama
+  - tqdm
+
+  # Jeofizik modelleme (ERT / EMI)
+  - pygimli
+  - simpeg
+
+  # Duyarlılık analizi (Morris, Sobol, LHS) ve istatistik / sınıflandırma
+  - salib
+  - scikit-learn
+
+  # İnteraktif analiz için (opsiyonel)
+  - jupyterlab
+
+  # Conda'da olmayan paketler (örn. gprMax) için pip
+  - pip
